@@ -2,39 +2,26 @@
 // import { Children } from "react";
 import { Navigate } from "react-router";
 // import Home from "./components/Home";
-import Chat from "./components/Chat";
-import Chats from "./components/Chats";
-import Profile from "./components/Profile";
-import CreateGroup from "./components/CreateGroup";
+import Post from "./components/Post";
+import Posts from "./components/Posts";
 import SignUp from "./components/SignUp";
 import LogIn from "./components/LogIn";
 import ErrorPage from "./components/ErrorPage";
-import Test from "./components/Test";
 
 const routes = [
   {
     path: "/",
-    element: <Navigate to="/log-in" replace />,
+    element: <Navigate to="/posts" replace />,
     errorElement: <ErrorPage />,
   },
   {
-    path: "chats",
-    element: <Chats />,
+    path: "posts",
+    element: <Posts />,
     errorElement: <ErrorPage />
   },
   {
-    path: "chats/:chatId",
-    element: <Chat />,
-    errorElement: <ErrorPage />
-  },
-  {
-    path: "profile/:username",
-    element: <Profile />,
-    errorElement: <ErrorPage />
-  },
-  {
-    path: "create-group",
-    element: <CreateGroup />,
+    path: "posts/:postId",
+    element: <Post />,
     errorElement: <ErrorPage />
   },
   {
@@ -45,11 +32,6 @@ const routes = [
   {
     path: "log-in",
     element: <LogIn />,
-    errorElement: <ErrorPage />
-  },
-  {
-    path: "test",
-    element: <Test />,
     errorElement: <ErrorPage />
   }
 ];

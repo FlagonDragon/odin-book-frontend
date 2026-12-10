@@ -16,4 +16,4 @@ function PostDiv({post}) {
 
 }
 
-export default PostDiv
+export default PostDiv;

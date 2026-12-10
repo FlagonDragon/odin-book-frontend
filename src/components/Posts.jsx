@@ -7,7 +7,7 @@ async function fetchPosts() {
 
     try {
 
-    const response = await fetch(`https://blog-api-iv3t.onrender.com/posts`)
+    const response = await fetch(`http://localhost:3000/posts`)
 
     let postsData = await response.json();
 
@@ -69,22 +69,18 @@ function Posts() {
 
       {posts && posts.map(post => {
 
-        if (post.published == true) {
+        return (
+        
+          <div 
+            key={post.id} 
+            onClick={() => {handleClick(post.id, post)}}
+          >
 
-          return (
-          
-            <div 
-              key={post.id} 
-              onClick={() => {handleClick(post.id, post)}}
-            >
+            <PostDiv post={post}></PostDiv>
 
-              <PostDiv post={post}></PostDiv>
+          </div>
 
-            </div>
-
-          )
-
-        }
+        )
 
       })}
 
