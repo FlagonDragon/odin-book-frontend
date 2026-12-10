@@ -8,7 +8,7 @@ async function fetchComments(postId) {
 
   try {
 
-  const response = await fetch(`https://blog-api-iv3t.onrender.com/posts/${postId}`)
+  const response = await fetch(`http://localhost:3000/posts/${postId}`)
 
   let commentsData = await response.json();
 
