@@ -19,6 +19,21 @@ h3 {
     padding: none;
 }
 
+/* misc. */
+
+a {
+    margin: 25px;
+    color: blue;
+}
+
+button {
+    height: 25px;
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+/* posts */
+
 .postContainer {
     display: flex;
     flex-direction: column;
@@ -75,7 +90,34 @@ h3 {
     gap: 20px;
 }
 
-a {
-    margin: 25px;
-    color: greenyellow;
+/* users */
+
+.userContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    margin-left: 25px;
+}
+
+/* .followBtn {
+
+} */
+
+.usernameContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    background-color: #9FA1FF;
+    color: white;
+    border: 3px solid black;
+    border-radius: 10px;
+    height: 40px;
+    width: min-content;
+    min-width: 200px;
+    margin: 15px;
+    padding-left: 15px;
+    gap: 10px;
+
 }

@@ -6,7 +6,7 @@ async function fetchToken(username, password, navigate) {
 
     console.log({username: username, password: password});
     
-    const response = await fetch("https://messaging-app-f3bk.onrender.com/log-in", {
+    const response = await fetch("http://localhost:3000/log-in", {
         method: "POST",
         body: JSON.stringify({ username: username, password: password }),
         headers: {'Content-type': 'application/json'},
@@ -23,7 +23,7 @@ async function fetchToken(username, password, navigate) {
 
     console.log('Bearer '+localStorage.getItem('token'));
 
-    navigate(`/chats`);
+    navigate(`/posts`);
     
 };
 

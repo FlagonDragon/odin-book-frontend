@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router";
+// import { useNavigate } from "react-router";
+import UserDiv from "./UserDiv";
 
 async function fetchUsers() {
 
@@ -22,11 +23,11 @@ async function fetchUsers() {
 function Users() {
     const [users, setUsers] = useState(null);
 
-    const navigate = useNavigate();
+    // const navigate = useNavigate();
 
-    const handleClick = (username , state) => {
-      navigate(`/users/${username}`, { state });
-    }
+    // const handleClick = (username , state) => {
+    //   navigate(`/users/${username}`, { state });
+    // }
 
     useEffect(() => {
     
@@ -61,10 +62,11 @@ function Users() {
         
           <div 
             key={user.id} 
-            onClick={() => {handleClick(user.username, user)}}
+            // onClick={() => {handleClick(user.username, user)}}
           >
 
-            {user.username}
+            <UserDiv user={user}></UserDiv>
+
 
           </div>
 
