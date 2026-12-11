@@ -4,6 +4,7 @@ import { Navigate } from "react-router";
 // import Home from "./components/Home";
 import Post from "./components/Post";
 import Posts from "./components/Posts";
+import Users from "./components/Users";
 import SignUp from "./components/SignUp";
 import LogIn from "./components/LogIn";
 import ErrorPage from "./components/ErrorPage";
@@ -24,6 +25,16 @@ const routes = [
     element: <Post />,
     errorElement: <ErrorPage />
   },
+    {
+    path: "users",
+    element: <Users />,
+    errorElement: <ErrorPage />
+  },
+  // {
+  //   path: "users/:username",
+  //   element: <User />,
+  //   errorElement: <ErrorPage />
+  // },
   {
     path: "sign-up",
     element: <SignUp />,
