@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 async function followUser(username, status) {
 
-  let followerName = localStorage.getItem('user');
+  let localUsername = localStorage.getItem('user');
 
   let action;
   if (status == 'Follow') {
@@ -12,23 +12,64 @@ async function followUser(username, status) {
   }
 
   console.log(username);  
-  console.log(followerName);  
+  console.log(localUsername);  
   console.log(action);  
 
   try {
 
-  const response = await fetch("http://localhost:3000/follow", {
-    method: "POST",
-    body: JSON.stringify({ username: username, followerName: followerName, action: action }),
-    headers: {
-      'Content-type': 'application/json', 
-    //   'authorization': 'Bearer '+localStorage.getItem('token')
-    },
-  });
+  if (status == 'Follow') {
+    //if status follow we send follow request
 
-  let data = await response.json();
+    const response = await fetch("http://localhost:3000/request", {
+      method: "POST",
+      body: JSON.stringify({ username: username, requesterName: localUsername, action: action }),
+      headers: {
+        'Content-type': 'application/json', 
+      //   'authorization': 'Bearer '+localStorage.getItem('token')
+      },
+    });
 
-  console.log(data);
+    let data = await response.json();
+
+    console.log(data);
+
+  }
+
+  if (status == 'Pending') {
+    //if status pending we remove the follow request
+
+    const response = await fetch("http://localhost:3000/request", {
+      method: "POST",
+      body: JSON.stringify({ username: username, requesterName: localUsername, action: action }),
+      headers: {
+        'Content-type': 'application/json', 
+      //   'authorization': 'Bearer '+localStorage.getItem('token')
+      },
+    });
+
+    let data = await response.json();
+
+    console.log(data);
+
+  }
+
+  if (status == 'Following') {
+    //if status pending we unfollow
+
+    const response = await fetch("http://localhost:3000/follow", {
+      method: "POST",
+      body: JSON.stringify({ username: username, followerName: localUsername, action: action }),
+      headers: {
+        'Content-type': 'application/json', 
+      //   'authorization': 'Bearer '+localStorage.getItem('token')
+      },
+    });
+
+    let data = await response.json();
+
+    console.log(data);
+
+  }
 
 //   handleClick();
 
@@ -47,6 +88,7 @@ function UserDiv({ user }) {
     
     function checkStatus() {
 
+      //check if localUser is following user
       let followStatus = user.followers.find(findFunc)
 
       function findFunc(value) {
@@ -54,16 +96,26 @@ function UserDiv({ user }) {
       }
 
       if (followStatus == undefined) {
-        setStatus('Follow');
+
+        //if not following the user, localUser can either send request or be waiting for pending request
+        let requestStatus = user.requesters.find(findFunc);
+        if (requestStatus == undefined) {
+          setStatus('Follow');
+        } else {
+          setStatus('Pending')
+        }
+
       } else {
+
         setStatus('Following');
+
       }
 
     }
 
     checkStatus();
 
-  }, [user.followers])
+  }, [user.followers, user.requesters])
   
 
   return(
@@ -77,10 +129,10 @@ function UserDiv({ user }) {
         await followUser(user.username, status);
 
         if (status == 'Follow') {
-          setStatus('Following');
+          setStatus('Pending');
         } else {
           setStatus('Follow');
-        }
+        } 
         
       }}
     >
