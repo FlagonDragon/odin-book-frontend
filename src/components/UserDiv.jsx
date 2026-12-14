@@ -72,28 +72,28 @@ function UserDiv({ user }) {
 
   <div className="userContainer">
 
-      <button 
-          className="followBtn"
-          onClick={async () => {
+    <button 
+        className="followBtn"
+        onClick={async () => {
 
-            await followUser(user.username, status);
+          await followUser(user.username, status);
 
-            if (status == 'Follow') {
-              setStatus('Following');
-            } else {
-              setStatus('Follow');
-            }
-            
-          }}
-      >
-          {status}
-      </button>
-
-      <div className="usernameContainer"> 
-
-          <h3>{user.username}</h3>
+          if (status == 'Follow') {
+            setStatus('Following');
+          } else {
+            setStatus('Follow');
+          }
           
-      </div>
+        }}
+    >
+        {status}
+    </button>
+
+    <div className="usernameContainer"> 
+
+        <h3>{user.username}</h3>
+        
+    </div>
 
   </div>
 

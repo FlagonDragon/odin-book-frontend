@@ -5,6 +5,7 @@ import { Navigate } from "react-router";
 import Post from "./components/Post";
 import Posts from "./components/Posts";
 import Users from "./components/Users";
+import Requests from "./components/Requests";
 import SignUp from "./components/SignUp";
 import LogIn from "./components/LogIn";
 import ErrorPage from "./components/ErrorPage";
@@ -25,7 +26,7 @@ const routes = [
     element: <Post />,
     errorElement: <ErrorPage />
   },
-    {
+  {
     path: "users",
     element: <Users />,
     errorElement: <ErrorPage />
@@ -35,6 +36,11 @@ const routes = [
   //   element: <User />,
   //   errorElement: <ErrorPage />
   // },
+  {
+    path: "requests",
+    element: <Requests />,
+    errorElement: <ErrorPage />
+  },
   {
     path: "sign-up",
     element: <SignUp />,
