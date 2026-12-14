@@ -100,9 +100,9 @@ button {
     margin-left: 25px;
 }
 
-/* .followBtn {
-
-} */
+.followBtn {
+    width: 80px;
+}
 
 .usernameContainer {
     display: flex;

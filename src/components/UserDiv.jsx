@@ -1,15 +1,25 @@
-async function followUser(username) {
+import { useState, useEffect } from "react";
+
+async function followUser(username, status) {
 
   let followerName = localStorage.getItem('user');
 
+  let action;
+  if (status == 'Follow') {
+    action = 'add'
+  } else {
+    action = 'remove'
+  }
+
   console.log(username);  
   console.log(followerName);  
+  console.log(action);  
 
   try {
 
   const response = await fetch("http://localhost:3000/follow", {
     method: "POST",
-    body: JSON.stringify({ username: username, followerName: followerName }),
+    body: JSON.stringify({ username: username, followerName: followerName, action: action }),
     headers: {
       'Content-type': 'application/json', 
     //   'authorization': 'Bearer '+localStorage.getItem('token')
@@ -31,29 +41,63 @@ async function followUser(username) {
 }
 
 function UserDiv({ user }) {
+  const [status, setStatus] = useState(null);
 
-    return(
+  
 
-    <div className="userContainer">
+  useEffect(() => {
+    
+    function checkStatus() {
 
-        <button 
-            className="followBtn"
-            onClick={() => {
-                followUser(user.username);
-            }}
-        >
-            Follow
-        </button>
+      let followStatus = user.followers.find(findFunc)
 
-        <div className="usernameContainer"> 
+      function findFunc(value) {
+        return value.username == localStorage.getItem('user');
+      }
 
-            <h3>{user.username}</h3>
+      if (followStatus == undefined) {
+        setStatus('Follow');
+      } else {
+        setStatus('Following');
+      }
+
+    }
+
+    checkStatus();
+
+  }, [user.followers])
+  
+
+  return(
+
+  <div className="userContainer">
+
+      <button 
+          className="followBtn"
+          onClick={async () => {
+
+            await followUser(user.username, status);
+
+            if (status == 'Follow') {
+              setStatus('Following');
+            } else {
+              setStatus('Follow');
+            }
             
-        </div>
+          }}
+      >
+          {status}
+      </button>
 
-    </div>
+      <div className="usernameContainer"> 
 
-    )
+          <h3>{user.username}</h3>
+          
+      </div>
+
+  </div>
+
+  )
 
 }
 

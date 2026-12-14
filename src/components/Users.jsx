@@ -21,61 +21,61 @@ async function fetchUsers() {
 };
 
 function Users() {
-    const [users, setUsers] = useState(null);
+  const [users, setUsers] = useState(null);
 
-    // const navigate = useNavigate();
+  // const navigate = useNavigate();
 
-    // const handleClick = (username , state) => {
-    //   navigate(`/users/${username}`, { state });
-    // }
+  // const handleClick = (username , state) => {
+  //   navigate(`/users/${username}`, { state });
+  // }
 
-    useEffect(() => {
-    
-      async function fetchUsersWrapper() {
+  useEffect(() => {
+  
+    async function fetchUsersWrapper() {
 
-        try {        
+      try {        
 
-          const data = await fetchUsers();
-          // console.log(data);
-          setUsers(data);
-          
-        } catch (error) {
-          console.error(error);
-        }
-
+        const data = await fetchUsers();
+        // console.log(data);
+        setUsers(data);
+        
+      } catch (error) {
+        console.error(error);
       }
 
-      fetchUsersWrapper();
-    
-    }, [])
+    }
 
-    console.log(users);
+    fetchUsersWrapper();
+  
+  }, [])
 
-    return(
-    <>
+  console.log(users);
 
-      <h1> Users </h1>
+  return(
+  <>
 
-      {users && users.map(user => {
+    <h1> Users </h1>
 
-        return (
-        
-          <div 
-            key={user.id} 
-            // onClick={() => {handleClick(user.username, user)}}
-          >
+    {users && users.map(user => {
 
-            <UserDiv user={user}></UserDiv>
+      return (
+      
+        <div 
+          key={user.id} 
+          // onClick={() => {handleClick(user.username, user)}}
+        >
+
+          <UserDiv user={user}></UserDiv>
 
 
-          </div>
+        </div>
 
-        )
+      )
 
-      })}
+    })}
 
-    </>
-    )
+  </>
+  )
     
 }
 

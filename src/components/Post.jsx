@@ -10,9 +10,9 @@ async function fetchComments(postId) {
 
   const response = await fetch(`http://localhost:3000/posts/${postId}`)
 
-  let commentsData = await response.json();
+  let postData = await response.json();
 
-  return commentsData;
+  return postData.comments;
 
   } catch (error) {
 

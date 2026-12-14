@@ -37,21 +37,21 @@ function Posts() {
 
     useEffect(() => {
     
-        async function fetchPostsWrapper() {
-    
-          try {        
-    
-            const data = await fetchPosts();
-            // console.log(data);
-            setPosts(data);
-            
-          } catch (error) {
-            console.error(error);
-          }
-    
+      async function fetchPostsWrapper() {
+  
+        try {        
+  
+          const data = await fetchPosts();
+          // console.log(data);
+          setPosts(data);
+          
+        } catch (error) {
+          console.error(error);
         }
-    
-        fetchPostsWrapper();
+  
+      }
+  
+      fetchPostsWrapper();
     
     }, [])
 

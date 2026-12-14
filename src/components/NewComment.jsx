@@ -11,12 +11,12 @@ async function postComment(content, postId, handleClick, navigate) {
 
   try {
 
-  const response = await fetch("https://blog-api-iv3t.onrender.com/createComment", {
+  const response = await fetch("http://localhost:3000/create-comment", {
     method: "POST",
     body: JSON.stringify({ content: content, authorName: authorName, postId: postId }),
     headers: {
       'Content-type': 'application/json', 
-      'authorization': 'Bearer '+localStorage.getItem('token')
+      // 'authorization': 'Bearer '+localStorage.getItem('token')
     },
   });
 
