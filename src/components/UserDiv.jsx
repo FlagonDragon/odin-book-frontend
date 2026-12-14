@@ -43,8 +43,6 @@ async function followUser(username, status) {
 function UserDiv({ user }) {
   const [status, setStatus] = useState(null);
 
-  
-
   useEffect(() => {
     
     function checkStatus() {
@@ -73,20 +71,20 @@ function UserDiv({ user }) {
   <div className="userContainer">
 
     <button 
-        className="followBtn"
-        onClick={async () => {
+      className="followBtn"
+      onClick={async () => {
 
-          await followUser(user.username, status);
+        await followUser(user.username, status);
 
-          if (status == 'Follow') {
-            setStatus('Following');
-          } else {
-            setStatus('Follow');
-          }
-          
-        }}
+        if (status == 'Follow') {
+          setStatus('Following');
+        } else {
+          setStatus('Follow');
+        }
+        
+      }}
     >
-        {status}
+      {status}
     </button>
 
     <div className="usernameContainer"> 

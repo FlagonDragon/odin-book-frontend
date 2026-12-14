@@ -1,25 +1,35 @@
-import { useState, useEffect } from "react";
+async function handleRequest(requesterName, action, remountFunc) {
 
-async function followUser(username, status) {
-
-  let followerName = localStorage.getItem('user');
-
-  let action;
-  if (status == 'Follow') {
-    action = 'add'
-  } else {
-    action = 'remove'
-  }
+  let username = localStorage.getItem('user');
 
   console.log(username);  
-  console.log(followerName);  
+  console.log(requesterName);  
   console.log(action);  
 
   try {
 
-  const response = await fetch("http://localhost:3000/follow", {
+  if (action == 'add') {
+    // if request is accepted, add requester as a follower
+
+    const followResponse = await fetch("http://localhost:3000/follow", {
+      method: "POST",
+      body: JSON.stringify({ username: username, followerName: requesterName, action: 'add' }),
+      headers: {
+        'Content-type': 'application/json', 
+      //   'authorization': 'Bearer '+localStorage.getItem('token')
+      },
+    });
+
+    let followData = await followResponse.json();
+
+    console.log(followData);
+
+  }
+
+  // whether accepted or dismissed, requester is removed from requesters
+  const response = await fetch("http://localhost:3000/request", {
     method: "POST",
-    body: JSON.stringify({ username: username, followerName: followerName, action: action }),
+    body: JSON.stringify({ username: username, requesterName: requesterName, action: 'remove' }),
     headers: {
       'Content-type': 'application/json', 
     //   'authorization': 'Bearer '+localStorage.getItem('token')
@@ -30,7 +40,7 @@ async function followUser(username, status) {
 
   console.log(data);
 
-//   handleClick();
+  remountFunc();
 
   } catch (error) {
 
@@ -40,30 +50,29 @@ async function followUser(username, status) {
 
 }
 
-function RequestDiv({ user }) {
-  const [status, setStatus] = useState(null);
+function RequestDiv({ user, remountFunc }) {
 
-  useEffect(() => {
+  // useEffect(() => {
     
-    function checkStatus() {
+  //   function checkStatus() {
 
-      let followStatus = user.followers.find(findFunc)
+  //     let followStatus = user.followers.find(findFunc)
 
-      function findFunc(value) {
-        return value.username == localStorage.getItem('user');
-      }
+  //     function findFunc(value) {
+  //       return value.username == localStorage.getItem('user');
+  //     }
 
-      if (followStatus == undefined) {
-        setStatus('Follow');
-      } else {
-        setStatus('Following');
-      }
+  //     if (followStatus == undefined) {
+  //       setStatus('Follow');
+  //     } else {
+  //       setStatus('Following');
+  //     }
 
-    }
+  //   }
 
-    checkStatus();
+  //   checkStatus();
 
-  }, [user.followers])
+  // }, [user.followers])
   
 
   return(
@@ -71,25 +80,30 @@ function RequestDiv({ user }) {
   <div className="userContainer">
 
     <button 
-        className="followBtn"
-        onClick={async () => {
+      className="requestBtn"
+      onClick={async () => {
 
-          await followUser(user.username, status);
-
-          if (status == 'Follow') {
-            setStatus('Following');
-          } else {
-            setStatus('Follow');
-          }
-          
-        }}
+        await handleRequest(user.username, 'add', remountFunc);
+        
+      }}
     >
-        {status}
+      Accept
+    </button>
+
+    <button 
+      className="requestBtn"
+      onClick={async () => {
+
+        await handleRequest(user.username, 'remove', remountFunc);
+        
+      }}
+    >
+      Dismiss
     </button>
 
     <div className="usernameContainer"> 
 
-        <h3>{user.username}</h3>
+      <h3>{user.username}</h3>
         
     </div>
 

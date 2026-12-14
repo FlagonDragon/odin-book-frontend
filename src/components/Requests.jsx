@@ -25,6 +25,7 @@ async function fetchUsers() {
 
 function Requests() {
   const [users, setUsers] = useState(null);
+  const [remount, setRemount] = useState(false);
 
   // const navigate = useNavigate();
 
@@ -50,7 +51,7 @@ function Requests() {
 
     fetchUsersWrapper();
   
-  }, [])
+  }, [remount])
 
   console.log(users);
 
@@ -68,7 +69,7 @@ function Requests() {
           // onClick={() => {handleClick(user.username, user)}}
         >
 
-          <RequestDiv user={user}></RequestDiv>
+          <RequestDiv user={user} remountFunc={() => setRemount(!remount)}></RequestDiv>
 
 
         </div>
