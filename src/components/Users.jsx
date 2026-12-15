@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 // import { useNavigate } from "react-router";
 import UserDiv from "./UserDiv";
+import Sidebar from "./Sidebar";
 
 async function fetchUsers() {
 
@@ -52,29 +53,35 @@ function Users() {
   console.log(users);
 
   return(
-  <div className="usersContainer">
+  <div className="outerContainer">
 
-    <h1> Users </h1>
+    <Sidebar></Sidebar>
 
-    {users && users.map(user => {
+    <div className="usersContainer">
 
-      
+      <h1> Users </h1>
 
-      if (user.username != localStorage.getItem('user')) return (
-      
-        <div 
-          key={user.id} 
-          // onClick={() => {handleClick(user.username, user)}}
-        >
+      {users && users.map(user => {
 
-          <UserDiv user={user}></UserDiv>
+        
+
+        if (user.username != localStorage.getItem('user')) return (
+        
+          <div 
+            key={user.id} 
+            // onClick={() => {handleClick(user.username, user)}}
+          >
+
+            <UserDiv user={user}></UserDiv>
 
 
-        </div>
+          </div>
 
-      )
+        )
 
-    })}
+      })}
+
+    </div>
 
   </div>
   )

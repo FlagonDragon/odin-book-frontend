@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import PostDiv from "./PostDiv";
 import CommentDiv from "./CommentDiv";
 import NewComment from "./NewComment";
+import Sidebar from "./Sidebar";
 
 async function fetchComments(postId) {
 
@@ -50,26 +51,32 @@ function Post() {
   }, [post.id, remount])
   
   return(
-  <div className="postsContainer">
-
-    <h1> Post </h1>
-
-    <PostDiv post={post}></PostDiv>
-
-    <h2> Comments </h2>
-
-    <NewComment postId={post.id} handleClick={() => setRemount(!remount)}></NewComment> 
-
-    {/* {console.log(comments)} */}
-
-    {comments && comments.map(comment => {
-
-      return (
-      <CommentDiv key={comment.id} comment={comment}></CommentDiv>
-      )
-
-    })}
+  <div className="outerContainer">
     
+    <Sidebar></Sidebar>
+
+    <div className="postsContainer">
+
+      <h1> Post </h1>
+
+      <PostDiv post={post}></PostDiv>
+
+      <h2> Comments </h2>
+
+      <NewComment postId={post.id} handleClick={() => setRemount(!remount)}></NewComment> 
+
+      {/* {console.log(comments)} */}
+
+      {comments && comments.map(comment => {
+
+        return (
+        <CommentDiv key={comment.id} comment={comment}></CommentDiv>
+        )
+
+      })}
+      
+    </div>
+
   </div>
   )
 

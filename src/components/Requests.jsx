@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 // import { useNavigate } from "react-router";
 import RequestDiv from "./RequestDiv";
+import Sidebar from "./Sidebar";
 
 async function fetchUsers() {
 
@@ -56,27 +57,33 @@ function Requests() {
   console.log(users);
 
   return(
-  <div className="usersContainer">
+  <div className="outerContainer">
 
-    <h1> Requests </h1>
+    <Sidebar></Sidebar>
 
-    {users && users.map(user => {
+    <div className="usersContainer">
 
-      return (
-      
-        <div 
-          key={user.id} 
-          // onClick={() => {handleClick(user.username, user)}}
-        >
+      <h1> Requests </h1>
 
-          <RequestDiv user={user} remountFunc={() => setRemount(!remount)}></RequestDiv>
+      {users && users.map(user => {
+
+        return (
+        
+          <div 
+            key={user.id} 
+            // onClick={() => {handleClick(user.username, user)}}
+          >
+
+            <RequestDiv user={user} remountFunc={() => setRemount(!remount)}></RequestDiv>
 
 
-        </div>
+          </div>
 
-      )
+        )
 
-    })}
+      })}
+
+    </div>
 
   </div>
   )

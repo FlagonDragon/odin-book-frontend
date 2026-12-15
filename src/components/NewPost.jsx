@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import Sidebar from "./Sidebar";
 
 async function postPost(title, content, navigate) {
 
@@ -38,39 +39,43 @@ function NewPost() {
   const navigate = useNavigate();
 
   return(
+  <div className="outerContainer">
 
-  <div className="newPostContainer"> 
+    <Sidebar></Sidebar>
 
-    <h1>Create new post: </h1>
+    <div className="newPostContainer"> 
 
-    <label>Title: {" "}
-      <input 
-        name="title" 
+      <h1>Create new post: </h1>
+
+      <label>Title: {" "}
+        <input 
+          name="title" 
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+      </label>
+
+      <label>Content: {" "}</label>
+      <textarea 
+        name="content" 
         type="text"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
       />
-    </label>
 
-    <label>Content: {" "}</label>
-    <textarea 
-      name="content" 
-      type="text"
-      value={content}
-      onChange={(e) => setContent(e.target.value)}
-    />
+      <button
+        type='submit'
+        onClick={() => {
+          postPost(title, content, navigate);
+          setTitle("");
+          setContent("");
+        }}
+      >Submit</button>
+        
+    </div>
 
-    <button
-      type='submit'
-      onClick={() => {
-        postPost(title, content, navigate);
-        setTitle("");
-        setContent("");
-      }}
-    >Submit</button>
-      
   </div>
-
   )
 
 }

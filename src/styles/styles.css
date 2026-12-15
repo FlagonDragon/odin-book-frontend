@@ -49,6 +49,16 @@ button {
     border-right: 3px solid black;
 }
 
+.sidebarContainer a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.sidebarContainer a:hover {
+    cursor: pointer;
+}
+
 /* posts */
 
 .postsContainer {
