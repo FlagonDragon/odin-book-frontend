@@ -114,21 +114,19 @@ button {
 
 /* users */
 
+.usersContainer {
+    margin: 30px;
+}
+
 .userContainer {
     display: flex;
     flex-direction: row;
     justify-content: start;
     align-items: center;
-    margin-left: 25px;
 }
 
 .followBtn {
     width: 80px;
-}
-
-.requestBtn {
-    width: 80px;
-    margin: 5px;
 }
 
 .usernameContainer {
@@ -147,4 +145,11 @@ button {
     padding-left: 15px;
     gap: 10px;
 
+}
+
+/* requests */
+
+.requestBtn {
+    width: 80px;
+    margin: 5px;
 }

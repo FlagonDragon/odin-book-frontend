@@ -56,7 +56,7 @@ function Requests() {
   console.log(users);
 
   return(
-  <>
+  <div className="usersContainer">
 
     <h1> Requests </h1>
 
@@ -78,7 +78,7 @@ function Requests() {
 
     })}
 
-  </>
+  </div>
   )
     
 }

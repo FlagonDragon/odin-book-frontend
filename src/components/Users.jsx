@@ -52,7 +52,7 @@ function Users() {
   console.log(users);
 
   return(
-  <>
+  <div className="usersContainer">
 
     <h1> Users </h1>
 
@@ -74,7 +74,7 @@ function Users() {
 
     })}
 
-  </>
+  </div>
   )
     
 }
