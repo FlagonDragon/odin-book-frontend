@@ -63,7 +63,7 @@ function Posts() {
     // let myArr = [{id: 1, title: 'title1', content: 'content1'}, {id: 2, title: 'title2', content: 'content2'}]
 
     return(
-    <>
+    <div className="postsContainer">
 
       <h1> Posts </h1>
 
@@ -84,7 +84,7 @@ function Posts() {
 
       })}
 
-    </>
+    </div>
     )
     
 }

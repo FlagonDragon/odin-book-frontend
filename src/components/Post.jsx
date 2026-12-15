@@ -50,7 +50,7 @@ function Post() {
   }, [post.id, remount])
   
   return(
-  <>
+  <div className="postsContainer">
 
     <h1> Post </h1>
 
@@ -70,7 +70,7 @@ function Post() {
 
     })}
     
-  </>
+  </div>
   )
 
 }

@@ -1,9 +1,7 @@
-// import { redirect } from "react-router";
-// import { Children } from "react";
 import { Navigate } from "react-router";
-// import Home from "./components/Home";
 import Post from "./components/Post";
 import Posts from "./components/Posts";
+import NewPost from "./components/NewPost";
 import Users from "./components/Users";
 import Requests from "./components/Requests";
 import SignUp from "./components/SignUp";
@@ -24,6 +22,11 @@ const routes = [
   {
     path: "posts/:postId",
     element: <Post />,
+    errorElement: <ErrorPage />
+  },
+  {
+    path: "new-post",
+    element: <NewPost />,
     errorElement: <ErrorPage />
   },
   {
