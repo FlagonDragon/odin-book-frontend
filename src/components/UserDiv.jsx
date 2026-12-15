@@ -89,7 +89,7 @@ function UserDiv({ user }) {
     function checkStatus() {
 
       //check if localUser is following user
-      let followStatus = user.followers.find(findFunc)
+      let followStatus = user.followers.find(findFunc);
 
       function findFunc(value) {
         return value.username == localStorage.getItem('user');

@@ -20,73 +20,116 @@ async function fetchPosts() {
 
     } catch (error) {
 
-        console.log(error);
+      console.log(error);
 
     }
 
 };
 
+async function fetchFollowed() {
+
+  const username = localStorage.getItem('user');
+  console.log(username);
+  
+  try {
+
+    const response = await fetch(`http://localhost:3000/users/${username}`);
+
+    let userData = await response.json();
+
+    return userData.following;
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
+
+};
+
 function Posts() {
-    const [posts, setPosts] = useState(null);
+  const [posts, setPosts] = useState(null);
 
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const handleClick = (postId , state) => {
-      navigate(`/posts/${postId}`, { state });
+  const handleClick = (postId , state) => {
+    navigate(`/posts/${postId}`, { state });
+  }
+
+  useEffect(() => {
+  
+    async function fetchPostsWrapper() {
+
+      try {        
+
+        const postsData = await fetchPosts();
+        console.log(postsData);
+
+        const followedUsers = await fetchFollowed();
+        console.log(followedUsers);
+
+        let followedPosts = [];
+
+        postsData.forEach(post => {
+
+          //check if author of post is in followed users array
+          function findFunc(value) {
+            return value.username == post.authorName;
+          }
+
+          let followedCheck = followedUsers.find(findFunc);
+
+          //if true, push into followed posts
+          if (followedCheck) {
+            followedPosts.push(post);
+          }
+          
+        });
+
+        setPosts(followedPosts);
+        
+      } catch (error) {
+        console.error(error);
+      }
+
     }
 
-    useEffect(() => {
-    
-      async function fetchPostsWrapper() {
+    fetchPostsWrapper();
   
-        try {        
+  }, [])
+
+  console.log('pre');
+  console.log(posts);
+  // console.log(Array.isArray(posts));
+  console.log('post');
+
+  // let myArr = [{id: 1, title: 'title1', content: 'content1'}, {id: 2, title: 'title2', content: 'content2'}]
+
+  return(
+  <div className="postsContainer">
+
+    <h1> Posts </h1>
+
+    {posts && posts.map(post => {
+
+      return (
+      
+        <div 
+          key={post.id} 
+          onClick={() => {handleClick(post.id, post)}}
+        >
+
+          <PostDiv post={post}></PostDiv>
+
+        </div>
+
+      )
+
+    })}
+
+  </div>
+  )
   
-          const data = await fetchPosts();
-          // console.log(data);
-          setPosts(data);
-          
-        } catch (error) {
-          console.error(error);
-        }
-  
-      }
-  
-      fetchPostsWrapper();
-    
-    }, [])
-
-    console.log('pre');
-    console.log(posts);
-    // console.log(Array.isArray(posts));
-    console.log('post');
-
-    // let myArr = [{id: 1, title: 'title1', content: 'content1'}, {id: 2, title: 'title2', content: 'content2'}]
-
-    return(
-    <div className="postsContainer">
-
-      <h1> Posts </h1>
-
-      {posts && posts.map(post => {
-
-        return (
-        
-          <div 
-            key={post.id} 
-            onClick={() => {handleClick(post.id, post)}}
-          >
-
-            <PostDiv post={post}></PostDiv>
-
-          </div>
-
-        )
-
-      })}
-
-    </div>
-    )
-    
 }
 
 export default Posts;
