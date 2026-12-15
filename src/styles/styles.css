@@ -8,11 +8,8 @@ https://colorhunt.co/palette/9fa1ffb5baffaee2ffd9f9df */
 body {
     background-color: #D9F9DF;
     color: black;
+    margin: 0px;
 }
-
-/* h1, h2 {
-    margin: 20px;
-} */
 
 h3 {
     margin: 0px;
@@ -32,10 +29,30 @@ button {
     border-radius: 10px;
 }
 
+/* outer container */
+
+.outerContainer {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    grid-template-rows: 1fr;
+}
+
+/* sidebar */
+
+.sidebarContainer {
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(0, 0, 70);
+    color: white;
+    height: 100%;
+    width: auto;
+    border-right: 3px solid black;
+}
+
 /* posts */
 
 .postsContainer {
-    margin: 30px;
+    margin: 0px 30px;
 }
 
 .postContainer {

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import PostDiv from "./PostDiv";
+import Sidebar from "./Sidebar";
 
 
 async function fetchPosts() {
@@ -106,26 +107,32 @@ function Posts() {
   // let myArr = [{id: 1, title: 'title1', content: 'content1'}, {id: 2, title: 'title2', content: 'content2'}]
 
   return(
-  <div className="postsContainer">
+  <div className="outerContainer">
 
-    <h1> Posts </h1>
+    <Sidebar></Sidebar>
 
-    {posts && posts.map(post => {
+    <div className="postsContainer">
 
-      return (
-      
-        <div 
-          key={post.id} 
-          onClick={() => {handleClick(post.id, post)}}
-        >
+      <h1> Posts </h1>
 
-          <PostDiv post={post}></PostDiv>
+      {posts && posts.map(post => {
 
-        </div>
+        return (
+        
+          <div 
+            key={post.id} 
+            onClick={() => {handleClick(post.id, post)}}
+          >
 
-      )
+            <PostDiv post={post}></PostDiv>
 
-    })}
+          </div>
+
+        )
+
+      })}
+
+    </div>
 
   </div>
   )
