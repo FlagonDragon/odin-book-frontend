@@ -58,7 +58,9 @@ function Users() {
 
     {users && users.map(user => {
 
-      return (
+      
+
+      if (user.username != localStorage.getItem('user')) return (
       
         <div 
           key={user.id} 

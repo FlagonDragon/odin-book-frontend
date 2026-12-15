@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
-async function postPost(title, content) {
+async function postPost(title, content, navigate) {
 
   let authorName = localStorage.getItem('user');
 
@@ -20,6 +21,8 @@ async function postPost(title, content) {
 
   console.log(data);
 
+  navigate(`/posts`);
+
   } catch (error) {
 
     console.log(error);
@@ -32,37 +35,39 @@ function NewPost() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
 
+  const navigate = useNavigate();
+
   return(
 
   <div className="newPostContainer"> 
 
     <h1>Create new post: </h1>
 
-        <label>Title: {" "}
-            <input 
-                name="title" 
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-            />
-        </label>
+    <label>Title: {" "}
+      <input 
+        name="title" 
+        type="text"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
+    </label>
 
-        <label>Content: {" "}</label>
-        <textarea 
-            name="content" 
-            type="text"
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-        />
+    <label>Content: {" "}</label>
+    <textarea 
+      name="content" 
+      type="text"
+      value={content}
+      onChange={(e) => setContent(e.target.value)}
+    />
 
-        <button
-            type='submit'
-            onClick={() => {
-                postPost(title, content);
-                setTitle("");
-                setContent("");
-            }}
-        >Submit</button>
+    <button
+      type='submit'
+      onClick={() => {
+        postPost(title, content, navigate);
+        setTitle("");
+        setContent("");
+      }}
+    >Submit</button>
       
   </div>
 
