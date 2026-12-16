@@ -2,16 +2,18 @@ import { Link } from "react-router";
 
 function Sidebar() {
 
+  let localUsername = localStorage.getItem('user');  
+
   return(
 
   <div className="sidebarContainer"> 
 
-    <Link to="/posts">Posts</Link>
-    <Link to="/new-post">Create Post</Link>
-    <Link to="/users">Users</Link>
-    <Link to="/requests">Requests</Link>
-    <Link to="/log-in">Log In</Link>
-
+    <div className="topDiv"><Link to={`users/${localUsername}`}>{localUsername}</Link></div>
+    <div><Link to="/posts">Posts</Link></div>
+    <div><Link to="/new-post">Create Post</Link></div>
+    <div><Link to="/users">Users</Link></div>
+    <div><Link to="/requests">Requests</Link></div>
+    <div><Link to="/log-in">Log In</Link></div>
       
   </div>
 
