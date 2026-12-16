@@ -103,7 +103,8 @@ h3 {
     margin: 20px 0px;
     padding: 30px;
     gap: 10px;
-    height: 190px;
+    min-width: 250px;
+    max-width: 650px;
 }
 
 .commentContainer {
@@ -196,4 +197,11 @@ h3 {
 .requestBtn {
     width: 80px;
     margin: 5px;
+}
+
+/* profile */
+
+.userStatus {
+    font-size: 1.3rem;
+    /* border: 3px solid red; */
 }

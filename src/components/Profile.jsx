@@ -1,28 +1,17 @@
-import { useState } from "react";
-import { useLocation } from "react-router";
-import Header from "./Header";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router";
+import PostDiv from "./PostDiv";
+import Sidebar from "./Sidebar";
 
-async function updateStatus(status) {
-
-  let username = localStorage.getItem('user');
-
-  console.log(username);  
-  console.log(status);  
+async function fetchUser(username) {
 
   try {
 
-  const response = await fetch("https://messaging-app-f3bk.onrender.com/status", {
-    method: "POST",
-    body: JSON.stringify({ username: username, status: status }),
-    headers: {
-      'Content-type': 'application/json', 
-      // 'authorization': 'Bearer '+localStorage.getItem('token')
-    },
-  });
+  const response = await fetch(`http://localhost:3000/users/${username}`)
 
-  let call = await response.json();
+  let userData = await response.json();
 
-  console.log(call);
+  return userData;
 
   } catch (error) {
 
@@ -30,82 +19,77 @@ async function updateStatus(status) {
 
   }
 
-}
+};
 
 function Profile() {
-  const user = useLocation().state.user;
-  const chat = useLocation().state.chat;
+  const [user, setUser] = useState(null);
 
-  const otherUsers = useLocation().state.otherUsers || false;
-
-  console.log('LOCATION STATE IS: ');
-  console.log(useLocation().state);
+  const username = useLocation().state.username;
+  console.log('username: ', username);
   
+  const navigate = useNavigate();
 
-  console.log('OTHERUSERS IS: ');
-  console.log(otherUsers);
+  const handleClick = (postId , state) => {
+    navigate(`/posts/${postId}`, { state });
+  }
+
+  useEffect(() => {
   
+    async function fetchUserWrapper() {
 
-  const [status, setStatus] = useState(user.status);
+      try {        
+
+        const userData = await fetchUser(username);
+
+        console.log(userData);
+        console.log(userData.posts);
+
+        setUser(userData);
+
+        
+      } catch (error) {
+        console.error(error);
+      }
+
+    }
+
+    fetchUserWrapper();
   
-  if (user) {
+  }, [username])
 
-    if (user.id == localStorage.getItem('id')) {
+  return(
+  <div className="outerContainer">
 
-      return(
+    <Sidebar></Sidebar>
 
-      <div className="profileContainer">
+    <div className="postsContainer">
 
-        <Header user={user} route='profile' chat={chat}></Header>
+      <h1> {username} </h1>
 
-        <div className="profileGrid">
+      <div className="userStatus">{user ? user.status : ''}</div>
 
-          <div className="profName"><h1>{user.username}</h1></div>
+      {user && user.posts.map(post => {
 
-          <div className="profStatus">
-          <form onSubmit={e => e.preventDefault()}>
-          
-            <textarea 
-              value={status}
-              onChange={(e) => setStatus(e.target.value)}
-            >{status}</textarea>
+        return (
+        
+          <div 
+            key={post.id} 
+            onClick={() => {handleClick(post.id, post)}}
+          >
 
-            <div><button 
-              className="profBtn"
-              onClick={() => {
-                updateStatus(status);
-              }}
-            >Update Profile</button></div>
+            <PostDiv post={post}></PostDiv>
 
-          </form>
           </div>
 
-        </div>
-        
-      </div>
+        )
 
-      )
+      })}
 
-    } else {
+    </div>
 
-      return(
-
-      <div className="profileContainer">
-
-        <Header user={user} route='profile' chat={chat} otherUsers={otherUsers}></Header>
-
-        <div className="profileGrid">
-
-          <div className="profName"><h1>{user.username}</h1></div>
-          <div className="profStatus">{user.status}</div>
-
-        </div>
-        
-      </div>
-
-      )
-    }
-  }
+  </div>
+  )
+  
 }
 
 export default Profile;

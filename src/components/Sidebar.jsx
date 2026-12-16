@@ -8,7 +8,7 @@ function Sidebar() {
 
   <div className="sidebarContainer"> 
 
-    <div className="topDiv"><Link to={`users/${localUsername}`}>{localUsername}</Link></div>
+    <div className="topDiv"><Link to={`/users/${localUsername}`} state={{ username: localUsername}}>{localUsername}</Link></div>
     <div><Link to="/posts">Posts</Link></div>
     <div><Link to="/new-post">Create Post</Link></div>
     <div><Link to="/users">Users</Link></div>

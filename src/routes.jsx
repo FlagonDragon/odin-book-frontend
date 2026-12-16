@@ -3,6 +3,7 @@ import Post from "./components/Post";
 import Posts from "./components/Posts";
 import NewPost from "./components/NewPost";
 import Users from "./components/Users";
+import Profile from "./components/Profile";
 import Requests from "./components/Requests";
 import SignUp from "./components/SignUp";
 import LogIn from "./components/LogIn";
@@ -34,11 +35,11 @@ const routes = [
     element: <Users />,
     errorElement: <ErrorPage />
   },
-  // {
-  //   path: "users/:username",
-  //   element: <User />,
-  //   errorElement: <ErrorPage />
-  // },
+  {
+    path: "users/:username",
+    element: <Profile />,
+    errorElement: <ErrorPage />
+  },
   {
     path: "requests",
     element: <Requests />,
