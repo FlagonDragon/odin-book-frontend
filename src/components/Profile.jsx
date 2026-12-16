@@ -62,11 +62,17 @@ function Profile() {
 
     <Sidebar></Sidebar>
 
-    <div className="postsContainer">
+    <div className="profileContainer">
 
-      <h1> {username} </h1>
+      <div className="profileHeader">
 
-      <div className="userStatus">{user ? user.status : ''}</div>
+        <div className="header1"><h1>{username}</h1></div> 
+
+        <div className="header2">{user ? user.status : ''}</div>
+
+        <div className="header3">Picture</div>
+
+      </div> 
 
       {user && user.posts.map(post => {
 
