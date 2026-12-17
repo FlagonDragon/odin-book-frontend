@@ -4,6 +4,7 @@ import Posts from "./components/Posts";
 import NewPost from "./components/NewPost";
 import Users from "./components/Users";
 import Profile from "./components/Profile";
+import EditStatus from "./components/EditStatus";
 import Requests from "./components/Requests";
 import SignUp from "./components/SignUp";
 import LogIn from "./components/LogIn";
@@ -38,6 +39,11 @@ const routes = [
   {
     path: "users/:username",
     element: <Profile />,
+    errorElement: <ErrorPage />
+  },
+  {
+    path: "edit-status",
+    element: <EditStatus />,
     errorElement: <ErrorPage />
   },
   {

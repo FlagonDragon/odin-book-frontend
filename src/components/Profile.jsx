@@ -70,7 +70,25 @@ function Profile() {
 
         <div className="header1"><h1>{username}</h1></div> 
 
-        <div className="header2">{user ? user.status : ''}</div>
+        <div className="header2">
+          
+          <div className="statusDiv">
+            
+            {user ? user.status : ''}
+
+            {user && user.username == localStorage.getItem('user')  ? 
+            
+              <button
+                onClick={() => navigate(`/edit-status`, { state: { user: user } } )}
+              >
+                Edit
+              </button>
+            
+            : ''}
+
+          </div>
+
+        </div>
 
         <div className="header3">Picture</div>
 
