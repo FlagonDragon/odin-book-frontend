@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 
 async function followUser(username, status) {
 
@@ -84,6 +85,8 @@ async function followUser(username, status) {
 function UserDiv({ user }) {
   const [status, setStatus] = useState(null);
 
+  const navigate = useNavigate();
+
   useEffect(() => {
     
     function checkStatus() {
@@ -139,9 +142,12 @@ function UserDiv({ user }) {
       {status}
     </button>
 
-    <div className="usernameContainer"> 
+    <div 
+      className="usernameContainer"
+      onClick={() => navigate(`/users/${user.username}`, {state: { username: user.username } } )}
+    > 
 
-        <h3>{user.username}</h3>
+      <h3>{user.username}</h3>
         
     </div>
 

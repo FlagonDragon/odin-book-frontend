@@ -209,9 +209,9 @@ h3 {
     display: grid;
     grid-template-columns: 2fr 1fr;
     grid-template-rows: 1fr 1fr;
-    background-color: mediumspringgreen;
+    background-color: greenyellow;
     border: 0.1px solid transparent;
-    border-bottom: 2px solid white;
+    border-bottom: 2px solid black;
     min-height: 175px;
 }
 
@@ -219,7 +219,7 @@ h3 {
     display: flex;
     justify-content: center;
     align-items: center;
-    border: 2px solid red;
+    border: 1px solid black;
 }
 
 .header1 {

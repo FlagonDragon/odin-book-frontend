@@ -24,6 +24,8 @@ async function fetchUser(username) {
 function Profile() {
   const [user, setUser] = useState(null);
 
+  console.log(useLocation().state);
+
   const username = useLocation().state.username;
   console.log('username: ', username);
   
