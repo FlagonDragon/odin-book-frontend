@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router";
 import PostDiv from "./PostDiv";
 import Sidebar from "./Sidebar";
+import defaultPicture from "../assets/defaultPicture.jpg"
 
 async function fetchUser(username) {
 
@@ -86,7 +87,14 @@ function Profile() {
 
         </div>
 
-        <div className="header3">Picture</div>
+        <div className="header3">
+          
+          <img 
+            className="profilePic"
+            src={defaultPicture}
+          ></img>
+
+        </div>
 
       </div> 
 
