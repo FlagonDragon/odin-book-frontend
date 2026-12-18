@@ -54,6 +54,9 @@ function PostDiv({ post }) {
 
     const navigate = useNavigate();
 
+    console.log('COMMENTS TOTAL: ');
+    console.log(post.comments.length);
+  
     useEffect(() => {
       
       function checkStatus() {
@@ -92,7 +95,6 @@ function PostDiv({ post }) {
         <div 
           className="postMid"
           onClick={() => navigate(`/posts/${post.id}`, {state: { post: post } } )}
-
         >
 
         <h3>{post.title}</h3>
@@ -121,6 +123,14 @@ function PostDiv({ post }) {
           }}
         >
           {status}
+        </button>
+
+        <div>Comments: {post.comments.length}</div>
+
+        <button
+          onClick={() => navigate(`/posts/${post.id}`, {state: { post: post } } )}
+        >
+          Comment
         </button>
 
       </div>

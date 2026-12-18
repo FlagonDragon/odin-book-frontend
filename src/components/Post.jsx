@@ -61,7 +61,7 @@ function Post() {
 
       <PostDiv post={post}></PostDiv>
 
-      <h2> Comments </h2>
+      <h2> Comments {comments ? `(${comments.length})` : ''}</h2>
 
       <NewComment postId={post.id} handleClick={() => setRemount(!remount)}></NewComment> 
 

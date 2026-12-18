@@ -44,28 +44,23 @@ function NewComment({ postId, handleClick }) {
   return(
 
   <div className="newCommentContainer"> 
+  
+    <textarea 
+      className="commentContent"
+      placeholder="Make a comment"
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+    />
 
-    <div>Make a comment: </div>
-
-    <form onSubmit={e => e.preventDefault()}>
-    
-      <textarea 
-        name="commentContent"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-      />
-
-      <div>
-        <button
-          type='submit'
-          onClick={() => {
-            postComment(value, postId, handleClick, navigate)
-            setValue("")
-          }}
-        >Submit</button>
-      </div>
-
-    </form>
+    <div>
+      <button
+        type='submit'
+        onClick={() => {
+          postComment(value, postId, handleClick, navigate)
+          setValue("")
+        }}
+      >Submit</button>
+    </div>
       
   </div>
 
