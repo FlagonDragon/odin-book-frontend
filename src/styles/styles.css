@@ -51,14 +51,16 @@ h3 {
 /* sidebar */
 
 .sidebarContainer {
-    display: flex;
-    flex-direction: column;
+    /* display: flex;
+    flex-direction: column; */
     background-color: rgb(0, 0, 70);
     color: white;
-    min-height: 100vh;
+    height: 100vh;
     width: auto;
     /* padding-top: 10px; */
     border-right: 3px solid black;
+    position: sticky;
+    top: 0px;
 }
 
 .sidebarContainer a {
