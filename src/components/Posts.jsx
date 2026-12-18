@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router";
 import PostDiv from "./PostDiv";
 import Sidebar from "./Sidebar";
 
@@ -51,12 +50,6 @@ async function fetchFollowed() {
 function Posts() {
   const [posts, setPosts] = useState(null);
 
-  const navigate = useNavigate();
-
-  const handleClick = (postId , state) => {
-    navigate(`/posts/${postId}`, { state });
-  }
-
   useEffect(() => {
   
     async function fetchPostsWrapper() {
@@ -99,12 +92,7 @@ function Posts() {
   
   }, [])
 
-  console.log('pre');
   console.log(posts);
-  // console.log(Array.isArray(posts));
-  console.log('post');
-
-  // let myArr = [{id: 1, title: 'title1', content: 'content1'}, {id: 2, title: 'title2', content: 'content2'}]
 
   return(
   <div className="outerContainer">
@@ -121,7 +109,6 @@ function Posts() {
         
           <div 
             key={post.id} 
-            onClick={() => {handleClick(post.id, post)}}
           >
 
             <PostDiv post={post}></PostDiv>

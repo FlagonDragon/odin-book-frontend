@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 
 async function likePost(postId, likesNum, status) {
 
@@ -51,6 +52,8 @@ function PostDiv({ post }) {
     const [status, setStatus] = useState(null);
     const [likes, setLikes] = useState(post.likes);
 
+    const navigate = useNavigate();
+
     useEffect(() => {
       
       function checkStatus() {
@@ -77,9 +80,28 @@ function PostDiv({ post }) {
 
     <div className="postContainer"> 
 
+      <div 
+        className="postTop"
+        onClick={() => navigate(`/users/${post.username}`, {state: { username: post.authorName } } )}
+      >
+
+        <div className="postAuthor">{post.authorName}</div>
+
+      </div>
+
+        <div 
+          className="postMid"
+          onClick={() => navigate(`/posts/${post.id}`, {state: { post: post } } )}
+
+        >
+
         <h3>{post.title}</h3>
 
         <div>{post.content}</div>
+
+      </div>
+
+      <div className="postBot">
 
         <div>Likes: {likes}</div>
 
@@ -100,9 +122,9 @@ function PostDiv({ post }) {
         >
           {status}
         </button>
-        
-        <div>By {post.authorName}</div>
-        
+
+      </div>
+              
     </div>
 
     )

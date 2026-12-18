@@ -27,7 +27,7 @@ function Post() {
   const [comments, setComments] = useState(null);
   const [remount, setRemount] = useState(false);
 
-  const post = useLocation().state;
+  const post = useLocation().state.post;
 
   useEffect(() => {
       

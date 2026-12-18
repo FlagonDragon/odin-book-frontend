@@ -32,10 +32,6 @@ function Profile() {
   
   const navigate = useNavigate();
 
-  const handleClick = (postId , state) => {
-    navigate(`/posts/${postId}`, { state });
-  }
-
   useEffect(() => {
   
     async function fetchUserWrapper() {
@@ -102,10 +98,7 @@ function Profile() {
 
         return (
         
-          <div 
-            key={post.id} 
-            onClick={() => {handleClick(post.id, post)}}
-          >
+          <div key={post.id}>
 
             <PostDiv post={post}></PostDiv>
 
