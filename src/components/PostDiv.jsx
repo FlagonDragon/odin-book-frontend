@@ -1,6 +1,25 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 
+async function fetchImage(url) {
+
+  try {
+
+  const response = await fetch(url);
+
+  // response.url instead of response.json() for imgs
+  let imgSrc = response.url;
+  
+  return imgSrc;
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
+
+};
+
 async function likePost(postId, likesNum, status) {
 
   let username = localStorage.getItem('user');
@@ -51,7 +70,8 @@ async function likePost(postId, likesNum, status) {
 function PostDiv({ post }) {
     const [status, setStatus] = useState(null);
     const [likes, setLikes] = useState(post.likes);
-
+    const [picSrc, setPicSrc] = useState(null);
+    
     const navigate = useNavigate();
 
     console.log('COMMENTS TOTAL: ');
@@ -59,7 +79,7 @@ function PostDiv({ post }) {
   
     useEffect(() => {
       
-      function checkStatus() {
+      async function checkStatus() {
   
         let likedStatus = post.likedBy.find(findFunc)
   
@@ -72,12 +92,20 @@ function PostDiv({ post }) {
         } else {
           setStatus('Liked');
         }
+
+        if (post.picture) {
+
+          let picture = await fetchImage(post.picture);
+
+          setPicSrc(picture);
+
+        }
   
       }
   
       checkStatus();
   
-    }, [post.likedBy])
+    }, [post.likedBy, post.picture])
 
     return(
 
@@ -100,6 +128,8 @@ function PostDiv({ post }) {
         <h3>{post.title}</h3>
 
         <div>{post.content}</div>
+
+        {picSrc ? <img src={picSrc} className="postPic"/>: ''}
 
       </div>
 
