@@ -163,19 +163,44 @@ h3 {
 }
 
 .commentContainer {
-    display: flex;
-    flex-direction: column;
-    justify-content: start;
-    align-items: start;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 30px 1fr;
     background-color: #AEE2FF;
     color: black;
     border: 3px solid black;
     border-radius: 10px;
     margin: 15px 0px;
-    padding: 15px;
-    padding-left: 30px;
+    /* padding: 15px; */
+    /* padding-left: 30px; */
     gap: 5px;
-    height: 75px;
+    min-height: 100px;
+}
+
+.commentContainer > div {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    padding-left: 20px;
+}
+
+.commentTop {
+    background-color: greenyellow;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom: 2px solid black;
+    cursor: pointer;
+}
+
+.commentBot {
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.commentBot div {
+    margin: 5px;
+    /* background-color: red; */
 }
 
 .newCommentContainer {

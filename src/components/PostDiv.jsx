@@ -162,6 +162,8 @@ function PostDiv({ post }) {
           Comment
         </button>
 
+        <div>{post.timestamp.slice(0, -5)}</div>
+
       </div>
               
     </div>
