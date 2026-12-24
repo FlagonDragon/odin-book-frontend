@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-async function updateStatus(status) {
+async function updateProfile(status) {
 
   let username = localStorage.getItem('user');
 
@@ -31,7 +31,7 @@ async function updateStatus(status) {
 
 }
 
-function Profile() {
+function EditProfile() {
   const user = useLocation().state.user;
   const [status, setStatus] = useState(user.status);
 
@@ -45,19 +45,38 @@ function Profile() {
 
       <div className="editGrid">
 
-        <div><h1>{user.username}</h1></div>
+        <div 
+          className="usernameDiv"
+          onClick={() => navigate(`/users/${user.username}`, {state: { username: user.username } } )}
+        >
+          <h1>{user.username}</h1>
+        </div>
 
         <div className="editDiv">
         
-          <textarea 
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-          >{status}</textarea>
+          <div>
+            <label>Status: {" "}</label>
+              <textarea 
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+              >
+                {status}
+              </textarea>
+          </div>
+
+          <div>
+            <label>Profile picture: {" "}</label>
+            <input
+              id="myfile"
+              name="myfile" 
+              type="file"
+            />
+          </div>
 
           <div><button 
             className="editBtn"
             onClick={async () => {
-              await updateStatus(status);
+              await updateProfile(status);
               navigate(`/users/${user.username}`, {state: { username: user.username } } )
             }}
           >Update Profile</button></div>
@@ -72,4 +91,4 @@ function Profile() {
   }
 }
 
-export default Profile;
+export default EditProfile;

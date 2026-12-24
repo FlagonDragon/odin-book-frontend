@@ -95,7 +95,7 @@ function NewPost() {
 
       <h1>Create new post: </h1>
 
-      <label>Title: {" "}
+      <label>Title: {" "}</label>
         <input 
           id="title"
           name="title" 
@@ -103,7 +103,6 @@ function NewPost() {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
-      </label>
 
       <label>Content: {" "}</label>
       <textarea 
@@ -123,11 +122,6 @@ function NewPost() {
 
       <button
         type='submit'
-        // onClick={() => {
-        //   postPost(title, content, navigate);
-        //   setTitle("");
-        //   setContent("");
-        // }}
       >Submit</button>
         
     </form>

@@ -22,8 +22,28 @@ async function fetchUser(username) {
 
 };
 
+async function fetchPicture(url) {
+
+  try {
+
+  const response = await fetch(url);
+
+  // response.url instead of response.json() for imgs
+  let picSrc = response.url;
+  
+  return picSrc;
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
+
+};
+
 function Profile() {
   const [user, setUser] = useState(null);
+  const [picSrc, setPicSrc] = useState(null);
 
   console.log(useLocation().state);
 
@@ -45,6 +65,13 @@ function Profile() {
 
         setUser(userData);
 
+        if (userData.picture) {
+
+          let picture = await fetchPicture(userData.picture);
+
+          setPicSrc(picture);
+
+        }
         
       } catch (error) {
         console.error(error);
@@ -74,9 +101,9 @@ function Profile() {
           {user && user.username == localStorage.getItem('user')  ? 
           
           <div><button
-            onClick={() => navigate(`/edit-status`, { state: { user: user } } )}
+            onClick={() => navigate(`/edit-profile`, { state: { user: user } } )}
           >
-            Edit
+            Edit Profile
           </button></div>
           
           : ''}
@@ -87,7 +114,7 @@ function Profile() {
           
           <img 
             className="profilePic"
-            src={defaultPicture}
+            src={picSrc || defaultPicture}
           ></img>
 
         </div>

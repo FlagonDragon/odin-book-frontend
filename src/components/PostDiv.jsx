@@ -1,16 +1,16 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 
-async function fetchImage(url) {
+async function fetchPicture(url) {
 
   try {
 
   const response = await fetch(url);
 
   // response.url instead of response.json() for imgs
-  let imgSrc = response.url;
+  let picSrc = response.url;
   
-  return imgSrc;
+  return picSrc;
 
   } catch (error) {
 
@@ -73,9 +73,6 @@ function PostDiv({ post }) {
     const [picSrc, setPicSrc] = useState(null);
     
     const navigate = useNavigate();
-
-    console.log('COMMENTS TOTAL: ');
-    console.log(post.comments.length);
   
     useEffect(() => {
       
@@ -95,7 +92,7 @@ function PostDiv({ post }) {
 
         if (post.picture) {
 
-          let picture = await fetchImage(post.picture);
+          let picture = await fetchPicture(post.picture);
 
           setPicSrc(picture);
 
