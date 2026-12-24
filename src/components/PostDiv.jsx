@@ -76,8 +76,9 @@ function PostDiv({ post }) {
   
     useEffect(() => {
       
-      async function checkStatus() {
-  
+      async function setUpPost() {
+
+        // check if local user is among users that liked post
         let likedStatus = post.likedBy.find(findFunc)
   
         function findFunc(value) {
@@ -90,6 +91,7 @@ function PostDiv({ post }) {
           setStatus('Liked');
         }
 
+        // fetch post picture if applicable
         if (post.picture) {
 
           let picture = await fetchPicture(post.picture);
@@ -100,7 +102,7 @@ function PostDiv({ post }) {
   
       }
   
-      checkStatus();
+      setUpPost();
   
     }, [post.likedBy, post.picture])
 

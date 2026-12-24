@@ -19,7 +19,6 @@ async function postPost(title, content, navigate, myfile) {
 
     const formData = new FormData();
 
-    
     formData.append( 'title', title );
     formData.append( 'content', content );
     formData.append( 'authorName', authorName );
@@ -27,11 +26,6 @@ async function postPost(title, content, navigate, myfile) {
     formData.append( 'myfile', myfile );
 
     console.log(formData);
-    
-    // const response = await fetch("http://localhost:3000/picture", {
-    //   method: "POST",
-    //   body: formData
-    // });
 
     const response = await fetch("http://localhost:3000/create-post", {
       method: "POST",
@@ -56,7 +50,7 @@ async function postPost(title, content, navigate, myfile) {
 
     console.log(data);
 
-    // navigate(`/posts`);
+    navigate(`/posts`);
 
     return;
 

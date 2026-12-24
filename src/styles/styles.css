@@ -359,7 +359,7 @@ h3 {
     align-items: center;
 }
 
-.editDiv {
+.editForm {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -368,7 +368,7 @@ h3 {
     border-top: 5px solid black;
 }
 
-.editDiv > div {
+.editForm > div {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -377,16 +377,16 @@ h3 {
     margin: 15px;
 }
 
-.editDiv label {
+.editForm label {
     align-self: flex-start;
     margin-bottom: 5px;
 }
 
-.editDiv input {
+.editForm input {
     margin: 15px;
 }
 
-.editDiv textarea {
+.editForm textarea {
     width: 400px;
     height: 100px;
 }

@@ -1,27 +1,54 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-async function updateProfile(status) {
+async function updateProfile(status, myfile) {
 
-  let username = localStorage.getItem('user');
+  let localUsername = localStorage.getItem('user');
 
-  console.log(username);  
+  console.log(localUsername);  
   console.log(status);  
+  console.log(myfile);   
 
   try {
 
-  const response = await fetch("http://localhost:3000/status", {
-    method: "POST",
-    body: JSON.stringify({ username: username, status: status }),
-    headers: {
-      'Content-type': 'application/json', 
-      // 'authorization': 'Bearer '+localStorage.getItem('token')
-    },
-  });
+  if (myfile.name) {
+    // if no file uploaded file will be empty but not undefined, so we look up name to check if file exists
 
-  let call = await response.json();
+    const formData = new FormData();
 
-  console.log(call);
+    formData.append( 'username', localUsername );
+    formData.append( 'status', status );
+    formData.append( 'picture', true );
+    formData.append( 'myfile', myfile );
+
+    console.log(formData);
+
+    const response = await fetch("http://localhost:3000/edit-profile", {
+      method: "POST",
+      body: formData,
+    });
+
+    let data = await response.json();
+
+    console.log(data);
+
+    return;
+
+  } else {
+
+    const response = await fetch("http://localhost:3000/edit-profile", {
+      method: "POST",
+      body: JSON.stringify({ username: localUsername, status: status }),
+      headers: {'Content-type': 'application/json'},
+    });
+
+    let data = await response.json();
+
+    console.log(data);
+
+    return;
+
+  }
 
   } catch (error) {
 
@@ -52,11 +79,23 @@ function EditProfile() {
           <h1>{user.username}</h1>
         </div>
 
-        <div className="editDiv">
+        <form
+          className="editForm"
+          onSubmit={async e => {
+            e.preventDefault();
+            const elements = new FormData(e.currentTarget)
+            const status = (elements.get("status") || '')
+            const myfile = elements.get("myfile")
+            await updateProfile(status, myfile);
+            navigate(`/users/${user.username}`, {state: { username: user.username } } )
+          }}
+        >
         
           <div>
             <label>Status: {" "}</label>
               <textarea 
+                id="status"
+                name="status"
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
               >
@@ -75,13 +114,10 @@ function EditProfile() {
 
           <div><button 
             className="editBtn"
-            onClick={async () => {
-              await updateProfile(status);
-              navigate(`/users/${user.username}`, {state: { username: user.username } } )
-            }}
+            type="submit"
           >Update Profile</button></div>
 
-        </div>
+        </form>
 
       </div>
       
