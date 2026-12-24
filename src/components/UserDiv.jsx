@@ -18,61 +18,59 @@ async function followUser(username, status) {
 
   try {
 
-  if (status == 'Follow') {
-    //if status follow we send follow request
+    if (status == 'Follow') {
+      //if status follow we send follow request
 
-    const response = await fetch("http://localhost:3000/request", {
-      method: "POST",
-      body: JSON.stringify({ username: username, requesterName: localUsername, action: action }),
-      headers: {
-        'Content-type': 'application/json', 
-      //   'authorization': 'Bearer '+localStorage.getItem('token')
-      },
-    });
+      const response = await fetch("https://odin-book-f09i.onrender.com/request", {
+        method: "POST",
+        body: JSON.stringify({ username: username, requesterName: localUsername, action: action }),
+        headers: {
+          'Content-type': 'application/json', 
+          'authorization': 'Bearer '+localStorage.getItem('token')
+        },
+      });
 
-    let data = await response.json();
+      let data = await response.json();
 
-    console.log(data);
+      console.log(data);
 
-  }
+    }
 
-  if (status == 'Pending') {
-    //if status pending we remove the follow request
+    if (status == 'Pending') {
+      //if status pending we remove the follow request
 
-    const response = await fetch("http://localhost:3000/request", {
-      method: "POST",
-      body: JSON.stringify({ username: username, requesterName: localUsername, action: action }),
-      headers: {
-        'Content-type': 'application/json', 
-      //   'authorization': 'Bearer '+localStorage.getItem('token')
-      },
-    });
+      const response = await fetch("https://odin-book-f09i.onrender.com/request", {
+        method: "POST",
+        body: JSON.stringify({ username: username, requesterName: localUsername, action: action }),
+        headers: {
+          'Content-type': 'application/json', 
+          'authorization': 'Bearer '+localStorage.getItem('token')
+        },
+      });
 
-    let data = await response.json();
+      let data = await response.json();
 
-    console.log(data);
+      console.log(data);
 
-  }
+    }
 
-  if (status == 'Following') {
-    //if status pending we unfollow
+    if (status == 'Following') {
+      //if status pending we unfollow
 
-    const response = await fetch("http://localhost:3000/follow", {
-      method: "POST",
-      body: JSON.stringify({ username: username, followerName: localUsername, action: action }),
-      headers: {
-        'Content-type': 'application/json', 
-      //   'authorization': 'Bearer '+localStorage.getItem('token')
-      },
-    });
+      const response = await fetch("https://odin-book-f09i.onrender.com/follow", {
+        method: "POST",
+        body: JSON.stringify({ username: username, followerName: localUsername, action: action }),
+        headers: {
+          'Content-type': 'application/json', 
+          'authorization': 'Bearer '+localStorage.getItem('token')
+        },
+      });
 
-    let data = await response.json();
+      let data = await response.json();
 
-    console.log(data);
+      console.log(data);
 
-  }
-
-//   handleClick();
+    }
 
   } catch (error) {
 

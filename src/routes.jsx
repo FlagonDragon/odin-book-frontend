@@ -13,7 +13,7 @@ import ErrorPage from "./components/ErrorPage";
 const routes = [
   {
     path: "/",
-    element: <Navigate to="/posts" replace />,
+    element: <Navigate to="/log-in" replace />,
     errorElement: <ErrorPage />,
   },
   {

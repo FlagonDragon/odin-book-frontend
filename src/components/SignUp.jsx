@@ -6,7 +6,7 @@ async function fetchToken(username, password, navigate) {
 
     console.log({username: username, password: password});
     
-    const response = await fetch("http://localhost:3000/sign-up", {
+    const response = await fetch("https://odin-book-f09i.onrender.com/sign-up", {
         method: "POST",
         body: JSON.stringify({ username: username, password: password }),
         headers: {'Content-type': 'application/json'},
@@ -22,12 +22,12 @@ async function fetchToken(username, password, navigate) {
 
     console.log('Bearer '+localStorage.getItem('token'));
 
-    const followSelf = await fetch("http://localhost:3000/follow", {
+    const followSelf = await fetch("https://odin-book-f09i.onrender.com/follow", {
       method: "POST",
       body: JSON.stringify({ username: localStorage.getItem('user'), followerName: localStorage.getItem('user'), action: 'add' }),
       headers: {
         'Content-type': 'application/json', 
-      //   'authorization': 'Bearer '+localStorage.getItem('token')
+        'authorization': 'Bearer '+localStorage.getItem('token')
       },
     });
 

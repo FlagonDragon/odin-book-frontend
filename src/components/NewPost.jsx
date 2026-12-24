@@ -27,23 +27,31 @@ async function postPost(title, content, navigate, myfile) {
 
     console.log(formData);
 
-    const response = await fetch("http://localhost:3000/create-post", {
+    const response = await fetch("https://odin-book-f09i.onrender.com/create-post", {
       method: "POST",
       body: formData,
+      headers: {
+      'authorization': 'Bearer '+localStorage.getItem('token')
+    },
     });
 
     let data = await response.json();
 
     console.log(data);
 
+    navigate(`/posts`);
+
     return;
 
   } else {
 
-    const response = await fetch("http://localhost:3000/create-post", {
+    const response = await fetch("https://odin-book-f09i.onrender.com/create-post", {
       method: "POST",
       body: JSON.stringify({ title: title, content: content, authorName: authorName }),
-      headers: {'Content-type': 'application/json'},
+      headers: {
+        'Content-type': 'application/json',
+        'authorization': 'Bearer '+localStorage.getItem('token')
+      },
     });
 
     let data = await response.json();

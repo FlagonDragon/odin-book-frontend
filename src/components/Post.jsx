@@ -9,7 +9,7 @@ async function fetchComments(postId) {
 
   try {
 
-  const response = await fetch(`http://localhost:3000/posts/${postId}`)
+  const response = await fetch(`https://odin-book-f09i.onrender.com/posts/${postId}`)
 
   let postData = await response.json();
 

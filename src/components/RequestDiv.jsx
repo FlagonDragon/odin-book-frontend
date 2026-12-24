@@ -11,12 +11,12 @@ async function handleRequest(requesterName, action, remountFunc) {
   if (action == 'add') {
     // if request is accepted, add requester as a follower
 
-    const followResponse = await fetch("http://localhost:3000/follow", {
+    const followResponse = await fetch("https://odin-book-f09i.onrender.com/follow", {
       method: "POST",
       body: JSON.stringify({ username: username, followerName: requesterName, action: 'add' }),
       headers: {
         'Content-type': 'application/json', 
-      //   'authorization': 'Bearer '+localStorage.getItem('token')
+        'authorization': 'Bearer '+localStorage.getItem('token')
       },
     });
 
@@ -27,12 +27,12 @@ async function handleRequest(requesterName, action, remountFunc) {
   }
 
   // whether accepted or dismissed, requester is removed from requesters
-  const response = await fetch("http://localhost:3000/request", {
+  const response = await fetch("https://odin-book-f09i.onrender.com/request", {
     method: "POST",
     body: JSON.stringify({ username: username, requesterName: requesterName, action: 'remove' }),
     headers: {
       'Content-type': 'application/json', 
-    //   'authorization': 'Bearer '+localStorage.getItem('token')
+      'authorization': 'Bearer '+localStorage.getItem('token')
     },
   });
 
@@ -51,29 +51,6 @@ async function handleRequest(requesterName, action, remountFunc) {
 }
 
 function RequestDiv({ user, remountFunc }) {
-
-  // useEffect(() => {
-    
-  //   function checkStatus() {
-
-  //     let followStatus = user.followers.find(findFunc)
-
-  //     function findFunc(value) {
-  //       return value.username == localStorage.getItem('user');
-  //     }
-
-  //     if (followStatus == undefined) {
-  //       setStatus('Follow');
-  //     } else {
-  //       setStatus('Following');
-  //     }
-
-  //   }
-
-  //   checkStatus();
-
-  // }, [user.followers])
-  
 
   return(
 

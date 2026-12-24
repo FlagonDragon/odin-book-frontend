@@ -7,14 +7,9 @@ async function fetchPosts() {
 
     try {
 
-    const response = await fetch(`http://localhost:3000/posts`)
+    const response = await fetch(`https://odin-book-f09i.onrender.com/posts`)
 
     let postsData = await response.json();
-
-    // console.log(postsData);
-    // console.log(response.headers);
-    // console.log(response.headers.map);
-    // console.log(...response.headers);
 
     return postsData;
 
@@ -33,7 +28,7 @@ async function fetchFollowed() {
   
   try {
 
-    const response = await fetch(`http://localhost:3000/users/${username}`);
+    const response = await fetch(`https://odin-book-f09i.onrender.com/users/${username}`);
 
     let userData = await response.json();
 
@@ -107,9 +102,7 @@ function Posts() {
 
         return (
         
-          <div 
-            key={post.id} 
-          >
+          <div key={post.id}>
 
             <PostDiv post={post}></PostDiv>
 

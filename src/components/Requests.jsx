@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-// import { useNavigate } from "react-router";
 import RequestDiv from "./RequestDiv";
 import Sidebar from "./Sidebar";
 
@@ -10,7 +9,7 @@ async function fetchUsers() {
   
   try {
 
-    const response = await fetch(`http://localhost:3000/users/${username}`)
+    const response = await fetch(`https://odin-book-f09i.onrender.com/users/${username}`)
 
     let userData = await response.json();
 
@@ -27,12 +26,6 @@ async function fetchUsers() {
 function Requests() {
   const [users, setUsers] = useState(null);
   const [remount, setRemount] = useState(false);
-
-  // const navigate = useNavigate();
-
-  // const handleClick = (username , state) => {
-  //   navigate(`/users/${username}`, { state });
-  // }
 
   useEffect(() => {
   

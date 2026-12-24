@@ -23,9 +23,12 @@ async function updateProfile(status, myfile) {
 
     console.log(formData);
 
-    const response = await fetch("http://localhost:3000/edit-profile", {
+    const response = await fetch("https://odin-book-f09i.onrender.com/edit-profile", {
       method: "POST",
       body: formData,
+      headers: {
+      'authorization': 'Bearer '+localStorage.getItem('token')
+      },
     });
 
     let data = await response.json();
@@ -36,10 +39,13 @@ async function updateProfile(status, myfile) {
 
   } else {
 
-    const response = await fetch("http://localhost:3000/edit-profile", {
+    const response = await fetch("https://odin-book-f09i.onrender.com/edit-profile", {
       method: "POST",
       body: JSON.stringify({ username: localUsername, status: status }),
-      headers: {'Content-type': 'application/json'},
+      headers: {
+      'Content-type': 'application/json', 
+      'authorization': 'Bearer '+localStorage.getItem('token')
+      },
     });
 
     let data = await response.json();

@@ -7,7 +7,7 @@ async function fetchUsers() {
 
     try {
 
-    const response = await fetch(`http://localhost:3000/users`)
+    const response = await fetch(`https://odin-book-f09i.onrender.com/users`)
 
     let usersData = await response.json();
 
@@ -23,12 +23,6 @@ async function fetchUsers() {
 
 function Users() {
   const [users, setUsers] = useState(null);
-
-  // const navigate = useNavigate();
-
-  // const handleClick = (username , state) => {
-  //   navigate(`/users/${username}`, { state });
-  // }
 
   useEffect(() => {
   
@@ -67,7 +61,6 @@ function Users() {
         
           <div 
             key={user.id} 
-            // onClick={() => {handleClick(user.username, user)}}
           >
 
             <UserDiv user={user}></UserDiv>

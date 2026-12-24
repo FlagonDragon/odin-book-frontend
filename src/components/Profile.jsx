@@ -8,7 +8,7 @@ async function fetchUser(username) {
 
   try {
 
-  const response = await fetch(`http://localhost:3000/users/${username}`)
+  const response = await fetch(`https://odin-book-f09i.onrender.com/users/${username}`)
 
   let userData = await response.json();
 
